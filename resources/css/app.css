@@ -1,0 +1,9 @@
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 60px;
+    --scroll-duration: 1s;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
