@@ -5,7 +5,7 @@
             <img class="h-16 bg-transparent" src="{{asset('/images/logo.jpg')}}"/>
             <div class="flex-col flex">
                 <p class="text-xl">Dashboard</p> 
-                <p class="text-xl font-thin">SMK Negeri 1 Langgudu</p> 
+                <p class="text-xl font-thin">Madrasah Ibtidaiyah Rupe</p> 
             </div>
         </a>
     </h1>

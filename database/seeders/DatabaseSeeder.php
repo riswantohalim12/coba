@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
         User::create([
             'name'=>'Admin',
             'email'=>'admin@mail.com',
-            'password'=>Hash::make('admin123'),
+            'password'=>Hash::make('admin1234'),
             'role'=>'admin'
         ]);
     }

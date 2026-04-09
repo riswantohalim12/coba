@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('guru', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('id_user')->constrained('users')->onDelete('cascade');
             $table->string('nama', 150);
             $table->string('nip', 25);
             $table->enum('jenis_kelamin', ['Laki-laki', 'Perempuan']);

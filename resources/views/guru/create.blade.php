@@ -14,6 +14,21 @@
             </div>
 
             <div class="flex flex-col gap-2 mt-4">
+                <x-input-label :value="__('Email Guru')" />
+                <input name="email" type="email" class="border-1 border-gray-300 rounded-md" required />
+            </div>
+
+            <div class="flex flex-col gap-2 mt-4">
+                <x-input-label :value="__('Password Akun')" />
+                <input name="password" type="password" class="border-1 border-gray-300 rounded-md" required />
+            </div>
+
+            <div class="flex flex-col gap-2 mt-4">
+                <x-input-label :value="__('Konfirmasi Password Akun')" />
+                <input name="password_confirmation" type="password" class="border-1 border-gray-300 rounded-md" required />
+            </div>
+
+            <div class="flex flex-col gap-2 mt-4">
                 <x-input-label :value="__('NIP Guru')" />
                 <input name="nip" type="text" class="border-1 border-gray-300 rounded-md" required />
             </div>

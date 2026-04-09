@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Guru;
+use App\Models\User;
+use DB;
+use Hash;
 use Illuminate\Http\Request;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -38,25 +41,49 @@ class GuruController extends Controller
      */
     public function store(Request $request)
     {
-        if ($request->file('foto')) {
-
-            $file = $request->file('foto');
-            $filename = date('YmdHi') . $file->getClientOriginalName();
-            $file->move(public_path('/images/guru/'), $filename);
-
-            Guru::create([
-                'nama'=>$request->nama,
-                'nip'=>$request->nip,
-                'foto'=>$filename,
-                'tempat_lahir'=>$request->tempat_lahir,
-                'tanggal_lahir'=>$request->tanggal_lahir,
-                'mata_pelajaran'=>$request->mata_pelajaran,
-                'jenis_kelamin'=>$request->jenis_kelamin
+        try {
+            DB::beginTransaction();
+            $request->validate([
+                'nama' => 'required',
+                'email' => 'required',
+                'password' => 'required|confirmed|min:8',
             ]);
-        }
 
-        Alert::success('Berhasil', 'Berhasil Menambah Guru');
-        return redirect()->route('guru.index');
+            if ($request->file('foto')) {
+
+                $file = $request->file('foto');
+                $filename = date('YmdHi') . $file->getClientOriginalName();
+                $file->move(public_path('/images/guru/'), $filename);
+    
+                $user = User::create([
+                    'name'=>$request->nama,
+                    'email'=>$request->email,
+                    'password'=>Hash::make($request->password),
+                    'role'=>'guru'
+                ]);
+                
+    
+                Guru::create([
+                    'id_user' => $user->id,
+                    'nama'=>$request->nama,
+                    'nip'=>$request->nip,
+                    'foto'=>$filename,
+                    'tempat_lahir'=>$request->tempat_lahir,
+                    'tanggal_lahir'=>$request->tanggal_lahir,
+                    'mata_pelajaran'=>$request->mata_pelajaran,
+                    'jenis_kelamin'=>$request->jenis_kelamin
+                ]);
+            }
+    
+            DB::commit();
+            Alert::success('Berhasil', 'Berhasil Menambah Guru');
+            return redirect()->route('guru.index');
+
+        }catch(\Exception $e) {
+            DB::rollBack();
+            Alert::error('Gagal', 'Gagal Menambah Guru : '. $e->getMessage());
+            return redirect()->route('guru.create');
+        }
     }
 
     /**
@@ -104,7 +131,10 @@ class GuruController extends Controller
      */
     public function destroy(Guru $guru)
     {
+        $user = User::find($guru->id_user);
         $guru->delete();
+        
+        $user->delete();
 
         Alert::success('Berhasil', 'Berhasil Menghapus Guru');
         return redirect()->route('guru.index');

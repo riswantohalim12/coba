@@ -13,6 +13,7 @@ class Guru extends Model
 
     protected $fillable = [
         'nama',
+        'id_user',
         'nip',
         'jenis_kelamin',
         'tempat_lahir',
@@ -20,4 +21,14 @@ class Guru extends Model
         'mata_pelajaran',
         'foto',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'id_user');
+    }
+
+    public function nilaiMapel()
+    {
+        return $this->hasMany(NilaiMapel::class, 'id_guru');
+    }
 }

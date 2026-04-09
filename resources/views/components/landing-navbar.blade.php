@@ -4,7 +4,7 @@
         <a class="font-bold inline-flex gap-3 items-center" href="{{route('landing.home')}}">
             <img class="h-16 rounded-full" src="{{asset('/images/logo.jpg')}}"/>
             <div class="flex flex-col">
-                <p class="font-bold">SMK Negeri 1 Langgudu</p>
+                <p class="font-bold">Madrasah Ibtidaiyah Rupe</p>
                 <p class="text-sm font-thin">Jl. Lintas Tente-Karumbu Kab. Bima-NTB (84171)</p>
             </div>
         </a>

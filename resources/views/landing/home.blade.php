@@ -1,7 +1,7 @@
 <x-landing-layout>
     <section id="beranda" class="bg-hero-img w-full py-60 bg-cover bg-center flex justify-center flex-col items-center">
         <h1 class="text-white text-7xl font-bold">Selamat Datang di</h1>
-        <h1 class="text-white text-4xl font-bold">SMK Negeri 1 Langgudu</h1>
+        <h1 class="text-white text-4xl font-bold">Madrasah Ibtidaiyah Rupe</h1>
     </section>
 
     <section id="pengumuman" class="flex flex-col gap-4 px-12 py-12">

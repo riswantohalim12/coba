@@ -4,6 +4,8 @@ use App\Http\Controllers\AgendaController;
 use App\Http\Controllers\GaleriController;
 use App\Http\Controllers\GuruController;
 use App\Http\Controllers\KelasController;
+use App\Http\Controllers\MapelController;
+use App\Http\Controllers\NilaiMapelController;
 use App\Http\Controllers\PengumumanController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SiswaController;
@@ -43,6 +45,14 @@ Route::middleware('auth')->group(function () {
     Route::resource('guru', GuruController::class);
     Route::resource('galeri', GaleriController::class);
     Route::resource('pengumuman', PengumumanController::class);
+
+    Route::resource('siswa', SiswaController::class);
+    Route::resource('mapel', MapelController::class);
+    Route::resource('nilai-mapel', NilaiMapelController::class);
+    Route::resource('kelas', KelasController::class);
+
+    Route::get('/siswa/kelas/{id}', [SiswaController::class, 'siswaKelas'])->name('siswa.kelas');
+
 });
 
 require __DIR__.'/auth.php';

@@ -1,6 +1,10 @@
 <div class="flex flex-col bg-clip-border bg-white text-gray-700 h-[calc(100vh-2rem)] w-full max-w-[20rem] p-4 shadow-xl shadow-blue-gray-900/5">
   <nav class="flex flex-col gap-1 min-w-[240px] p-2 font-sans text-base font-normal text-gray-700 h-[70vh] overflow-y-scroll">
 
+
+
+    @can('admin')
+    <small>- Konten -</small>
     <a href="{{route('agenda.index')}}" role="button" tabindex="0" class="flex items-center w-full p-3 {{Route::is('agenda.index') || Route::is('agenda.edit') || Route::is('agenda.create') ? 'bg-blue-500 text-white' : ''}} rounded-lg text-start leading-tight transition-all outline-none text-ind-black hover:text-gray-800 hover:bg-blue-500 hover:text-white">
       <div class="grid place-items-center mr-4">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24">
@@ -23,12 +27,55 @@
       </div>Galeri
     </a>
 
+    <small>- Akademik -</small>
     <a href="{{route('guru.index')}}" role="button" tabindex="0" class="flex items-center w-full p-3 {{Route::is('guru.index') || Route::is('guru.edit') || Route::is('guru.create') ? 'bg-blue-500 text-white' : ''}} rounded-lg text-start leading-tight transition-all outline-none text-ind-black hover:text-gray-800 hover:bg-blue-500 hover:text-white">
       <div class="grid place-items-center mr-4">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24"><path fill="currentColor" d="M20 17a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H9.46c.35.61.54 1.3.54 2h10v11h-9v2m4-10v2H9v13H7v-6H5v6H3v-8H1.5V9a2 2 0 0 1 2-2zM8 4a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2a2 2 0 0 1 2 2"/></svg>
       </div>Data Guru
     </a>
+    <a href="{{route('kelas.index')}}" role="button" tabindex="0" class="flex items-center w-full p-3 {{Route::is('kelas.index') || Route::is('kelas.edit') || Route::is('kelas.create') ? 'bg-blue-500 text-white' : ''}} rounded-lg text-start leading-tight transition-all outline-none text-ind-black hover:text-gray-800 hover:bg-blue-500 hover:text-white">
+      <div class="grid place-items-center mr-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24"><path fill="currentColor" d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2M6 4h5v8l-2.5-1.5L6 12z"/></svg>
+      </div>Data Kelas
+    </a>
+    <a href="{{route('siswa.index')}}" role="button" tabindex="0" class="flex items-center w-full p-3 {{Route::is('siswa.index') || Route::is('siswa.edit') || Route::is('siswa.create') ? 'bg-blue-500 text-white' : ''}} rounded-lg text-start leading-tight transition-all outline-none text-ind-black hover:text-gray-800 hover:bg-blue-500 hover:text-white">
+      <div class="grid place-items-center mr-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 256 256"><path fill="currentColor" d="m226.53 56.41l-96-32a8 8 0 0 0-5.06 0l-96 32A8 8 0 0 0 24 64v80a8 8 0 0 0 16 0V75.1l33.59 11.19a64 64 0 0 0 20.65 88.05c-18 7.06-33.56 19.83-44.94 37.29a8 8 0 1 0 13.4 8.74C77.77 197.25 101.57 184 128 184s50.23 13.25 65.3 36.37a8 8 0 0 0 13.4-8.74c-11.38-17.46-27-30.23-44.94-37.29a64 64 0 0 0 20.65-88l44.12-14.7a8 8 0 0 0 0-15.18ZM176 120a48 48 0 1 1-86.65-28.45l36.12 12a8 8 0 0 0 5.06 0l36.12-12A47.9 47.9 0 0 1 176 120m-48-32.43L57.3 64L128 40.43L198.7 64Z"/></svg>
+      </div>Data Siswa
+    </a>
+    <a href="{{route('mapel.index')}}" role="button" tabindex="0" class="flex items-center w-full p-3 {{Route::is('mapel.index') || Route::is('mapel.edit') || Route::is('mapel.create') ? 'bg-blue-500 text-white' : ''}} rounded-lg text-start leading-tight transition-all outline-none text-ind-black hover:text-gray-800 hover:bg-blue-500 hover:text-white">
+      <div class="grid place-items-center mr-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24"><path fill="currentColor" d="M4 19v-2h10v2zm0-4v-2h16v2zm0-4V9h16v2zm0-4V5h16v2z"/></svg>
+      </div>Mata Pelajaran
+    </a>
+    <a href="{{route('nilai-mapel.index')}}" role="button" tabindex="0" class="flex items-center w-full p-3 {{Route::is('nilai-mapel.index') || Route::is('nilai-mapel.edit') || Route::is('nilai-mapel.create') ? 'bg-blue-500 text-white' : ''}} rounded-lg text-start leading-tight transition-all outline-none text-ind-black hover:text-gray-800 hover:bg-blue-500 hover:text-white">
+      <div class="grid place-items-center mr-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24"><path fill="currentColor" d="M10.125 20H4q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h16q.825 0 1.413.588T22 6v6h-2.725l-4.325 4.325l-2.85-2.8l-4.225 4.225zm4.825 2l-4.25-4.25l1.4-1.4l2.85 2.8l5.65-5.65l1.4 1.45zM4 8v4h16V8z"/></svg>
+      </div>Nilai Siswa
+    </a>
+    @endcan
 
+
+    
+    @can('guru')
+    <small>- Akademik -</small>
+    <a href="{{route('nilai-mapel.index')}}" role="button" tabindex="0" class="flex items-center w-full p-3 {{Route::is('nilai-mapel.index') || Route::is('nilai-mapel.edit') || Route::is('nilai-mapel.create') ? 'bg-blue-500 text-white' : ''}} rounded-lg text-start leading-tight transition-all outline-none text-ind-black hover:text-gray-800 hover:bg-blue-500 hover:text-white">
+      <div class="grid place-items-center mr-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24"><path fill="currentColor" d="M10.125 20H4q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h16q.825 0 1.413.588T22 6v6h-2.725l-4.325 4.325l-2.85-2.8l-4.225 4.225zm4.825 2l-4.25-4.25l1.4-1.4l2.85 2.8l5.65-5.65l1.4 1.45zM4 8v4h16V8z"/></svg>
+      </div>Nilai Siswa
+    </a>
+    @endcan
+
+    @can('siswa')
+    <small>- Akademik -</small>
+    <a href="{{route('nilai-mapel.index')}}" role="button" tabindex="0" class="flex items-center w-full p-3 {{Route::is('nilai-mapel.index') || Route::is('nilai-mapel.edit') || Route::is('nilai-mapel.create') ? 'bg-blue-500 text-white' : ''}} rounded-lg text-start leading-tight transition-all outline-none text-ind-black hover:text-gray-800 hover:bg-blue-500 hover:text-white">
+      <div class="grid place-items-center mr-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24"><path fill="currentColor" d="M10.125 20H4q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h16q.825 0 1.413.588T22 6v6h-2.725l-4.325 4.325l-2.85-2.8l-4.225 4.225zm4.825 2l-4.25-4.25l1.4-1.4l2.85 2.8l5.65-5.65l1.4 1.45zM4 8v4h16V8z"/></svg>
+      </div>Nilai Siswa
+    </a>
+    @endcan
+
+    <small>- Sistem -</small>
     <a href="/profile" role="button" tabindex="0" class="flex items-center w-full p-3 {{Route::is('profile.edit') ? 'bg-blue-500 text-white' : ''}} rounded-lg text-start leading-tight transition-all outline-none text-ind-black hover:text-gray-800 hover:bg-blue-500 hover:text-white">
       <div class="grid place-items-center mr-4">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-5 w-5">

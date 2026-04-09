@@ -38,6 +38,16 @@ class User extends Authenticatable
         return $this->hasMany(Pengumuman::class, 'id_user');
     }
 
+    public function guru()
+    {
+        return $this->hasOne(Guru::class, 'id_user');
+    }
+
+    public function siswa()
+    {
+        return $this->hasOne(Siswa::class, 'id_user');
+    }
+
     /**
      * The attributes that should be hidden for serialization.
      *

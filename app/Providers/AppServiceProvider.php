@@ -28,6 +28,18 @@ class AppServiceProvider extends ServiceProvider
                     return true;
                 }
             });
+
+            Gate::define('guru', function(User $user) {
+                if($user->role === 'guru'){
+                    return true;
+                }
+            });
+
+            Gate::define('siswa', function(User $user) {
+                if($user->role === 'siswa'){
+                    return true;
+                }
+            });
         }
     }
 }

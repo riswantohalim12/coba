@@ -2,7 +2,7 @@
   <div class="container mx-auto px-4">
     <div class="flex flex-wrap text-left lg:text-left">
       <div class="w-full lg:w-6/12 px-4">
-        <h4 class="text-xl font-semibold text-white">SMKN 1 Langgudu</h4>
+        <h4 class="text-xl font-semibold text-white">Madrasah Ibtidaiyah Rupe</h4>
         <h5 class="text-md mt-0 mb-2 text-white">
           Jl. Lintas Tente-Karumbu Kab. Bima-NTB (84171)
         </h5>
